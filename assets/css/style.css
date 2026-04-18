@@ -1,0 +1,442 @@
+body {
+    margin: 0 !important;
+    padding-top: 70px !important; /* keep content below fixed navbar */
+}
+body:not(.locked) .overlay {
+    display: none;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    margin: 0 !important;
+    z-index: 3000 !important;
+    cursor: pointer;
+}
+
+.navbar i {
+    cursor: pointer;
+}
+
+.header-home-btn {
+    white-space: nowrap;
+}
+
+/* ================= MAIN ================= */
+.main {
+    padding: 20px;
+    position: relative;
+    z-index: 1; /* prevents overlay issues */
+}
+
+/* ================= SIDEBAR (LEFT) ================= */
+#sidebar {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    width: 220px;
+    height: calc(100vh - 56px);
+    background: #222;
+    color: white;
+    z-index: 2000;
+    display: none;
+}
+
+#sidebar.active {
+    display: block;
+}
+
+/* ================= PROFILE SIDEBAR (RIGHT) ================= */
+#profileSidebar,
+#settingsSidebar {
+    position: fixed;
+    top: 56px;
+    right: 0;
+    width: 280px;
+    height: calc(100vh - 56px);
+    background: #222;
+    color: white;
+    z-index: 2000;
+    display: none;
+    overflow-y: auto;
+}
+
+#profileSidebar.active,
+#settingsSidebar.active {
+    display: block;
+}
+
+#settingsSidebar {
+    padding: 20px;
+}
+
+.profile-sidebar-pic {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 12px auto 16px;
+    border: 3px solid #ffc107;
+    background: #f1f1f1;
+}
+
+.profile-sidebar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: #222;
+}
+
+.profile-detail-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.profile-detail-line i {
+    color: #ffc107;
+}
+
+.profile-email-line {
+    margin-bottom: 0;
+}
+
+/* ================= OVERLAY ================= */
+.overlay {
+    position: fixed;
+    top: 0;   /* ADD THIS */
+    left: 0;  /* ADD THIS */
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(5px);
+    background: rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+
+
+
+/* ================= LOGIN MODAL ================= */
+.login-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background: white;
+    padding: 25px;
+    width: 320px;
+    border-radius: 10px;
+
+    border: 2px solid #ddd;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+
+    z-index: 2000;
+}
+
+.login-modal input {
+    width: 100%;
+    padding: 8px;
+}
+
+/* ================= SELL BUTTON ================= */
+.sell-btn {
+    font-weight: 900 !important;
+    text-decoration: none !important;
+    color: black !important;
+}
+
+.sell-btn:hover {
+    text-decoration: none !important;
+    color: black !important;
+}
+
+/* ================= PRODUCT GRID ================= */
+.product-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* ================= BANNER ================= */
+.banner {
+    height: 300px;
+    display: flex;
+    align-items: center;
+}
+
+/* ================= PRODUCT MODAL ================= */
+.product-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(920px, calc(100vw - 32px));
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    background: white;
+    padding: 24px;
+    border-radius: 18px;
+
+    border: 2px solid #ddd;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+
+    z-index: 3000;
+}
+
+.modal-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 25px;
+    text-decoration: none;
+    color: black;
+}
+
+.close-btn:hover {
+    color: red;
+}
+
+/* ================= PRODUCT MODAL LAYOUT ================= */
+.product-modal-body {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.left {
+    flex: 1 1 54%;
+}
+
+.right {
+    flex: 1 1 280px;
+}
+
+.seller-info-card,
+.review-card {
+    background: #f3f4f6;
+    border: 1px solid #d9dde3;
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.review-card {
+    margin-top: 16px;
+}
+
+.seller-name {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.seller-meta-line {
+    margin-bottom: 8px;
+    color: #2f343b;
+}
+
+.seller-meta-line i,
+.review-stars i,
+.seller-detail-line i {
+    color: #f4b400;
+    margin-right: 8px;
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.review-header h5 {
+    margin: 0;
+}
+
+.review-count {
+    min-width: 30px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #212529;
+    color: white;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.review-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.review-list {
+    margin-top: 16px;
+}
+
+.review-item {
+    padding: 14px 0;
+    border-top: 1px solid #d9dde3;
+}
+
+.review-item:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.review-author,
+.review-stars {
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.review-comment,
+.review-note {
+    margin-bottom: 0;
+    color: #4b5563;
+}
+
+/* ================= SELLER PAGE ================= */
+.seller-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 900px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    z-index: 4000;
+}
+
+.seller-header {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.seller-header-box {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    background: #e5e7eb;
+    border: 1px solid #cfd4da;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.seller-pic {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e5e5e5;
+    border: 3px solid #ffc107;
+}
+
+.seller-pic-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 700;
+    color: #222;
+}
+
+.seller-actions {
+    width: 220px;
+    max-width: 100%;
+}
+
+.seller-details {
+    flex: 1 1 320px;
+}
+
+.seller-detail-line {
+    margin-bottom: 8px;
+    color: #2f343b;
+}
+
+.seller-divider {
+    margin: 0 8px;
+    color: #6b7280;
+}
+
+.profile-pic {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #ccc;
+}
+
+/* ================= CATEGORY ================= */
+.category-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.category-link {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.category-link:hover {
+    color: #ffc107;
+}
+
+/* ================= CLOSE BTN ================= */
+.close-btnn {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    font-size: 28px;
+    z-index: 5000;
+}
+
+.close-btnn:hover {
+    color: red;
+}
+
+@media (max-width: 768px) {
+    .product-modal {
+        padding: 18px;
+    }
+
+    .product-modal-body {
+        flex-direction: column;
+    }
+
+    .left,
+    .right,
+    .seller-actions,
+    .seller-details {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .seller-header-box {
+        padding: 18px;
+    }
+}
+
+
