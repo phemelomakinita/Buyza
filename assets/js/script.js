@@ -1,67 +1,132 @@
-document.addEventListener("DOMContentLoaded", function() {
-    var menuToggle = document.getElementById("menuToggle");
-    if (menuToggle) {
-        menuToggle.onclick = function() {
-            document.getElementById("sidebar").classList.toggle("active");
-        };
-    }
+// Run page setup after the HTML is ready.
+document.addEventListener("DOMContentLoaded", function () {
+    setupMenuToggle();
+    setupBannerSlider();
 });
 
-function togglePanel(panelId, panelIdsToClose) {
-    var panel = document.getElementById(panelId);
-    if (!panel) {
+// Open and close the left category sidebar.
+function setupMenuToggle() {
+    var menuToggle = document.getElementById("menuToggle");
+    var sidebar = document.getElementById("sidebar");
+
+    if (!menuToggle || !sidebar) {
         return;
     }
 
-    if (panelIdsToClose && panelIdsToClose.length) {
-        panelIdsToClose.forEach(function(id) {
-            var otherPanel = document.getElementById(id);
-            if (otherPanel) {
-                otherPanel.classList.remove("active");
+    menuToggle.onclick = function () {
+        sidebar.classList.toggle("active");
+    };
+}
+
+// Rotate through the banner slides on the home page.
+function setupBannerSlider() {
+    var slider = document.querySelector("[data-slider]");
+
+    if (!slider) {
+        return;
+    }
+
+    var slides = slider.querySelectorAll(".banner-slide");
+    var dots = slider.querySelectorAll(".banner-dot");
+    var currentSlideIndex = 0;
+    var autoSlideTimer = null;
+
+    function showSlide(slideIndex) {
+        slides.forEach(function (slide, index) {
+            slide.classList.toggle("is-active", index === slideIndex);
+        });
+
+        dots.forEach(function (dot, index) {
+            dot.classList.toggle("is-active", index === slideIndex);
+        });
+
+        currentSlideIndex = slideIndex;
+    }
+
+    function startAutoSlide() {
+        autoSlideTimer = setInterval(function () {
+            var nextSlideIndex = (currentSlideIndex + 1) % slides.length;
+            showSlide(nextSlideIndex);
+        }, 4000);
+    }
+
+    function restartAutoSlide() {
+        clearInterval(autoSlideTimer);
+        startAutoSlide();
+    }
+
+    dots.forEach(function (dot, index) {
+        dot.addEventListener("click", function () {
+            showSlide(index);
+            restartAutoSlide();
+        });
+    });
+
+    showSlide(0);
+    startAutoSlide();
+}
+
+// Open one panel and close the others listed with it.
+function togglePanel(panelId, panelsToClose) {
+    var targetPanel = document.getElementById(panelId);
+
+    if (!targetPanel) {
+        return;
+    }
+
+    if (panelsToClose && panelsToClose.length > 0) {
+        panelsToClose.forEach(function (panelToCloseId) {
+            var panelToClose = document.getElementById(panelToCloseId);
+
+            if (panelToClose) {
+                panelToClose.classList.remove("active");
             }
         });
     }
 
-    panel.classList.toggle("active");
+    targetPanel.classList.toggle("active");
 }
 
+// Switch the login modal to the register form.
 function showRegister() {
     document.getElementById("loginForm").style.display = "none";
     document.getElementById("registerForm").style.display = "block";
 }
 
+// Switch the login modal back to the login form.
 function showLogin() {
     document.getElementById("loginForm").style.display = "block";
     document.getElementById("registerForm").style.display = "none";
 }
 
+// Move the add-product flow from step 1 to step 2.
 function nextStep() {
     document.getElementById("step1").style.display = "none";
     document.getElementById("step2").style.display = "block";
 }
 
 function toggleProfile() {
-    togglePanel("profileSidebar", ["settingsSidebar"]);
+    togglePanel("profileSidebar", ["settingsSidebar", "notificationsSidebar"]);
+}
+
+function toggleNotifications() {
+    togglePanel("notificationsSidebar", ["profileSidebar", "settingsSidebar"]);
 }
 
 function toggleSettings() {
-    togglePanel("settingsSidebar", ["profileSidebar"]);
+    togglePanel("settingsSidebar", ["profileSidebar", "notificationsSidebar"]);
 }
 
-
-function deleteProduct(id) {
-
+// Delete a product from the profile sidebar and refresh the page.
+function deleteProduct(productId) {
     fetch("delete_product.php", {
         method: "POST",
         headers: {
             "Content-Type": "application/x-www-form-urlencoded"
         },
-        body: "id=" + id
+        body: "id=" + productId
     })
-    .then(res => res.text())
-    .then(data => {
-        location.reload();
-    });
+        .then(function () {
+            location.reload();
+        });
 }
-
-

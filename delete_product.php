@@ -1,8 +1,12 @@
 <?php
-include("includes/db.php");
+require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/includes/db.php";
 
-$id = $_POST['id'];
+// Delete the requested product and return a plain response for fetch().
+$productId = isset($_POST['id']) ? (int) $_POST['id'] : 0;
 
-$conn->query("DELETE FROM products WHERE product_id=$id");
+if ($productId > 0) {
+    $conn->query("DELETE FROM products WHERE product_id = $productId");
+}
 
-echo " Product deleted successfully";
+echo "Product deleted successfully";

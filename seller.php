@@ -1,26 +1,41 @@
 <?php
-include("includes/auth.php");
-include("includes/db.php");
+require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/includes/db.php";
 
-$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
-$fromProduct = isset($_GET['from_product']) ? (int)$_GET['from_product'] : 0;
+// Read seller page inputs.
+$sellerId = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+$fromProductId = isset($_GET['from_product']) ? (int) $_GET['from_product'] : 0;
 
-$seller = $conn->query("SELECT * FROM users WHERE user_id='$id'")->fetch_assoc();
-$listings = $conn->query("SELECT * FROM products WHERE user_id='$id'");
+// Load seller information and active listings.
+$sellerResult = $conn->query("SELECT * FROM users WHERE user_id = '$sellerId'");
+$seller = $sellerResult ? $sellerResult->fetch_assoc() : null;
+$sellerListings = $conn->query("SELECT * FROM products WHERE user_id = '$sellerId'");
+
+// Prepare display values.
 $sellerProfileImage = null;
+$sellerRating = "0.0";
+$sellerLocation = "Location not set";
+$sellerSalesCount = buyza_count_seller_sales($conn, $sellerId);
+$backLink = $fromProductId > 0 ? 'index.php?product_id=' . $fromProductId : 'index.php';
 
-if (!empty($seller['profile_pic']) && file_exists("assets/images/" . $seller['profile_pic'])) {
-    $sellerProfileImage = "assets/images/" . $seller['profile_pic'];
+if ($seller) {
+    if (!empty($seller['profile_pic']) && file_exists("assets/images/" . $seller['profile_pic'])) {
+        $sellerProfileImage = "assets/images/" . $seller['profile_pic'];
+    }
+
+    if (isset($seller['rating'])) {
+        $sellerRating = number_format((float) $seller['rating'], 1);
+    }
+
+    if (!empty($seller['location'])) {
+        $sellerLocation = $seller['location'];
+    }
 }
 
-$sellerRating = isset($seller['rating']) ? number_format((float)$seller['rating'], 1) : "0.0";
-$sellerLocation = !empty($seller['location']) ? $seller['location'] : "Location not set";
-$salesCount = $listings ? $listings->num_rows : 0;
-
-include("includes/header.php");
+require_once __DIR__ . "/includes/header.php";
 ?>
 
-<a href="<?php echo $fromProduct ? 'index.php?product_id=' . $fromProduct : 'index.php'; ?>" class="close-btnn">&times;</a>
+<a href="<?php echo htmlspecialchars($backLink); ?>" class="close-btnn">&times;</a>
 
 <div class="main">
     <?php if ($seller): ?>
@@ -36,14 +51,16 @@ include("includes/header.php");
             <div class="seller-details">
                 <h2>
                     <?php echo htmlspecialchars(trim(($seller['first_name'] ?? '') . ' ' . ($seller['last_name'] ?? ''))); ?>
-                    <span class="badge bg-success">Trusted Seller</span>
+                    <?php if (buyza_user_is_verified_seller($seller)): ?>
+                        <span class="badge bg-success">Verified Seller</span>
+                    <?php endif; ?>
                 </h2>
 
                 <p class="seller-detail-line">
                     <i class="fas fa-star"></i>
                     Rating: <?php echo $sellerRating; ?>
                     <span class="seller-divider">|</span>
-                    <?php echo $salesCount; ?> Sales
+                    <?php echo $sellerSalesCount; ?> Sales
                 </p>
 
                 <p class="seller-detail-line">
@@ -70,14 +87,18 @@ include("includes/header.php");
         <h4>Seller Listings</h4>
 
         <div class="row">
-            <?php if ($salesCount > 0): ?>
-                <?php while ($p = $listings->fetch_assoc()): ?>
+            <?php if ($sellerListings && $sellerListings->num_rows > 0): ?>
+                <?php while ($listingRow = $sellerListings->fetch_assoc()): ?>
                     <div class="col-md-3">
                         <div class="card mb-3">
-                            <img src="assets/images/<?php echo htmlspecialchars($p['image']); ?>" class="product-img" alt="<?php echo htmlspecialchars($p['name']); ?>">
+                            <img src="assets/images/<?php echo htmlspecialchars($listingRow['image']); ?>" class="product-img" alt="<?php echo htmlspecialchars($listingRow['name']); ?>">
                             <div class="card-body">
-                                <h6><?php echo htmlspecialchars($p['name']); ?></h6>
-                                <p>R <?php echo number_format((float)$p['price'], 2); ?></p>
+                                <h6><?php echo htmlspecialchars($listingRow['name']); ?></h6>
+                                <p>R <?php echo number_format((float) $listingRow['price'], 2); ?></p>
+
+                                <?php if (($listingRow['status'] ?? 'available') === 'sold'): ?>
+                                    <span class="badge text-bg-danger">Sold</span>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </div>
@@ -91,4 +112,4 @@ include("includes/header.php");
     <?php endif; ?>
 </div>
 
-<?php include("includes/footer.php"); ?>
+<?php require_once __DIR__ . "/includes/footer.php"; ?>

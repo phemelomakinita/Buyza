@@ -1,16 +1,31 @@
+/* =========================
+   Page Layout
+========================= */
 body {
     margin: 0 !important;
-    padding-top: 70px !important; /* keep content below fixed navbar */
+    padding-top: 70px !important;
 }
+
 body:not(.locked) .overlay {
     display: none;
 }
 
-/* ================= NAVBAR ================= */
+.main {
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   Navbar
+========================= */
 .navbar {
     margin: 0 !important;
     z-index: 3000 !important;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
 }
 
 .navbar i {
@@ -21,72 +36,133 @@ body:not(.locked) .overlay {
     white-space: nowrap;
 }
 
-/* ================= MAIN ================= */
-.main {
-    padding: 20px;
-    position: relative;
-    z-index: 1; /* prevents overlay issues */
+.buyza-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 18px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
 }
 
-/* ================= SIDEBAR (LEFT) ================= */
+.buyza-logo:hover,
+.buyza-logo:focus-visible {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.buyza-logo-za {
+    color: #ffc107;
+}
+
+.header-search-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.header-search-input {
+    width: 100%;
+}
+
+.sell-btn {
+    white-space: nowrap;
+    font-weight: 900 !important;
+    color: black !important;
+    text-decoration: none !important;
+}
+
+.sell-btn:hover {
+    color: black !important;
+    text-decoration: none !important;
+}
+
+/* =========================
+   Sidebars
+========================= */
 #sidebar {
     position: fixed;
     top: 56px;
     left: 0;
     width: 220px;
     height: calc(100vh - 56px);
+    display: none;
     background: #222;
     color: white;
     z-index: 2000;
-    display: none;
 }
 
 #sidebar.active {
     display: block;
 }
 
-/* ================= PROFILE SIDEBAR (RIGHT) ================= */
 #profileSidebar,
-#settingsSidebar {
+#settingsSidebar,
+#notificationsSidebar {
     position: fixed;
     top: 56px;
     right: 0;
     width: 280px;
     height: calc(100vh - 56px);
+    display: none;
+    overflow-y: auto;
     background: #222;
     color: white;
     z-index: 2000;
-    display: none;
-    overflow-y: auto;
 }
 
 #profileSidebar.active,
-#settingsSidebar.active {
+#settingsSidebar.active,
+#notificationsSidebar.active {
     display: block;
 }
 
-#settingsSidebar {
-    padding: 20px;
+#settingsSidebar,
+#notificationsSidebar {
+    width: 340px;
+    max-width: 100vw;
+    padding: 20px 0 24px;
 }
 
+.category-title {
+    margin-bottom: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.category-link {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.category-link:hover {
+    color: #ffc107;
+}
+
+/* =========================
+   Profile Sidebar
+========================= */
 .profile-sidebar-pic {
     width: 88px;
     height: 88px;
-    border-radius: 50%;
-    object-fit: cover;
     display: block;
     margin: 12px auto 16px;
     border: 3px solid #ffc107;
+    border-radius: 50%;
     background: #f1f1f1;
+    object-fit: cover;
 }
 
 .profile-sidebar-placeholder {
     display: flex;
     align-items: center;
     justify-content: center;
+    color: #222;
     font-size: 30px;
     font-weight: 700;
-    color: #222;
 }
 
 .profile-detail-line {
@@ -105,36 +181,214 @@ body:not(.locked) .overlay {
     margin-bottom: 0;
 }
 
-/* ================= OVERLAY ================= */
+/* =========================
+   Notifications
+========================= */
+.notifications-empty-text {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.notifications-list {
+    display: grid;
+    gap: 12px;
+    padding: 0 20px 8px;
+}
+
+.notification-item {
+    padding: 14px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.notification-message {
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.notification-time {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 12px;
+}
+
+/* =========================
+   Settings Sidebar
+========================= */
+.settings-sidebar-header {
+    padding: 0 20px 18px;
+    text-align: center;
+}
+
+.settings-sidebar-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.settings-sidebar-notice {
+    margin: 0 20px 18px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.settings-sidebar-notice.is-success {
+    background: rgba(93, 195, 127, 0.16);
+    border: 1px solid rgba(93, 195, 127, 0.35);
+}
+
+.settings-sidebar-notice.is-muted {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.settings-sidebar-notice.is-error {
+    background: rgba(235, 102, 102, 0.16);
+    border: 1px solid rgba(235, 102, 102, 0.35);
+}
+
+.settings-sidebar-sections {
+    display: grid;
+    gap: 26px;
+    padding: 8px 0 4px;
+}
+
+.settings-section {
+    margin-bottom: 0;
+}
+
+.settings-section-label {
+    margin: 0;
+    padding: 0 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 44px;
+}
+
+.settings-row-form {
+    margin: 0;
+}
+
+.settings-row,
+.settings-row-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 20px;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    background: transparent;
+    color: white;
+    text-align: left;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.settings-row-link {
+    text-decoration: none;
+}
+
+.settings-row:hover,
+.settings-row-link:hover,
+.settings-row:focus-visible,
+.settings-row-link:focus-visible {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f1f1f1;
+}
+
+.settings-row:disabled {
+    background: transparent;
+    color: #ffffff;
+    cursor: not-allowed;
+    opacity: 0.78;
+}
+
+.settings-row-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.settings-row-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.settings-row-title {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.settings-row-status {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.settings-empty-state {
+    margin: 0 20px;
+    padding-top: 10px;
+    text-align: center;
+}
+
+.settings-empty-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.settings-empty-link:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+/* =========================
+   Overlay and Login Modal
+========================= */
 .overlay {
     position: fixed;
-    top: 0;   /* ADD THIS */
-    left: 0;  /* ADD THIS */
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     backdrop-filter: blur(5px);
-    background: rgba(0,0,0,0.2);
+    background: rgba(0, 0, 0, 0.2);
     z-index: 1000;
 }
 
-
-
-
-/* ================= LOGIN MODAL ================= */
 .login-modal {
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
-
-    background: white;
-    padding: 25px;
     width: 320px;
-    border-radius: 10px;
-
+    padding: 25px;
+    transform: translate(-50%, -50%);
     border: 2px solid #ddd;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
     z-index: 2000;
 }
 
@@ -143,77 +397,109 @@ body:not(.locked) .overlay {
     padding: 8px;
 }
 
-/* ================= SELL BUTTON ================= */
-.sell-btn {
-    font-weight: 900 !important;
-    text-decoration: none !important;
-    color: black !important;
-}
-
-.sell-btn:hover {
-    text-decoration: none !important;
-    color: black !important;
-}
-
-/* ================= PRODUCT GRID ================= */
+/* =========================
+   Product Grid and Banner
+========================= */
 .product-img {
     width: 100%;
     height: 200px;
     object-fit: cover;
 }
 
-/* ================= BANNER ================= */
 .banner {
+    position: relative;
+    width: 100%;
     height: 300px;
-    display: flex;
-    align-items: center;
+    margin: 0 0 1.5rem;
+    overflow: hidden;
+    border-radius: 1px;
+    background: #111;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
 }
 
-/* ================= PRODUCT MODAL ================= */
+.banner-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.banner-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.banner-slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.banner-slide img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.banner-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    display: flex;
+    gap: 10px;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.banner-dot {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.banner-dot.is-active {
+    background: #fff;
+    transform: scale(1.1);
+}
+
+.banner-dot:hover {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.banner-dot:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* =========================
+   Product Modal
+========================= */
 .product-modal {
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
-
     width: min(920px, calc(100vw - 32px));
     max-height: calc(100vh - 110px);
-    overflow-y: auto;
-    background: white;
     padding: 24px;
-    border-radius: 18px;
-
+    overflow-y: auto;
+    transform: translate(-50%, -50%);
     border: 2px solid #ddd;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
     z-index: 3000;
 }
 
-.modal-img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    margin-bottom: 15px;
-}
-
-.close-btn {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    font-size: 25px;
-    text-decoration: none;
-    color: black;
-}
-
-.close-btn:hover {
-    color: red;
-}
-
-/* ================= PRODUCT MODAL LAYOUT ================= */
 .product-modal-body {
     display: flex;
-    gap: 24px;
     align-items: flex-start;
+    gap: 24px;
     flex-wrap: wrap;
 }
 
@@ -225,12 +511,32 @@ body:not(.locked) .overlay {
     flex: 1 1 280px;
 }
 
+.modal-img {
+    width: 100%;
+    height: 250px;
+    margin-bottom: 15px;
+    object-fit: cover;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: black;
+    font-size: 25px;
+    text-decoration: none;
+}
+
+.close-btn:hover {
+    color: red;
+}
+
 .seller-info-card,
 .review-card {
-    background: #f3f4f6;
+    padding: 18px;
     border: 1px solid #d9dde3;
     border-radius: 16px;
-    padding: 18px;
+    background: #f3f4f6;
 }
 
 .review-card {
@@ -250,8 +556,8 @@ body:not(.locked) .overlay {
 .seller-meta-line i,
 .review-stars i,
 .seller-detail-line i {
-    color: #f4b400;
     margin-right: 8px;
+    color: #f4b400;
 }
 
 .review-header {
@@ -292,8 +598,8 @@ body:not(.locked) .overlay {
 }
 
 .review-item:first-child {
-    border-top: 0;
     padding-top: 0;
+    border-top: 0;
 }
 
 .review-author,
@@ -308,57 +614,71 @@ body:not(.locked) .overlay {
     color: #4b5563;
 }
 
-/* ================= SELLER PAGE ================= */
+.btn-sold {
+    background: #c62828;
+    border-color: #c62828;
+    color: #ffffff;
+    cursor: not-allowed;
+}
+
+.btn-sold:hover,
+.btn-sold:focus-visible {
+    background: #b71c1c;
+    border-color: #b71c1c;
+    color: #ffffff;
+}
+
+/* =========================
+   Seller Page
+========================= */
 .seller-modal {
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
-
     width: 900px;
-    background: white;
     padding: 20px;
+    transform: translate(-50%, -50%);
     border-radius: 10px;
-
-    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    background: white;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
     z-index: 4000;
 }
 
 .seller-header {
     display: flex;
-    gap: 20px;
     align-items: center;
+    gap: 20px;
 }
 
 .seller-header-box {
     display: flex;
-    gap: 24px;
     align-items: center;
     justify-content: space-between;
+    gap: 24px;
     flex-wrap: wrap;
-    background: #e5e7eb;
+    padding: 24px;
     border: 1px solid #cfd4da;
     border-radius: 18px;
-    padding: 24px;
+    background: #e5e7eb;
     box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
 }
 
 .seller-pic {
     width: 110px;
     height: 110px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #e5e5e5;
     border: 3px solid #ffc107;
+    border-radius: 50%;
+    background: #e5e5e5;
+    object-fit: cover;
 }
 
 .seller-pic-placeholder {
     display: flex;
     align-items: center;
     justify-content: center;
+    color: #222;
     font-size: 36px;
     font-weight: 700;
-    color: #222;
 }
 
 .seller-actions {
@@ -387,24 +707,9 @@ body:not(.locked) .overlay {
     background: #ccc;
 }
 
-/* ================= CATEGORY ================= */
-.category-title {
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-.category-link {
-    color: white;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.category-link:hover {
-    color: #ffc107;
-}
-
-/* ================= CLOSE BTN ================= */
+/* =========================
+   Close Button
+========================= */
 .close-btnn {
     position: fixed;
     top: 70px;
@@ -417,7 +722,22 @@ body:not(.locked) .overlay {
     color: red;
 }
 
+/* =========================
+   Responsive Rules
+========================= */
+@media (max-width: 991px) {
+    .banner {
+        height: auto;
+        aspect-ratio: 885 / 300;
+    }
+}
+
 @media (max-width: 768px) {
+    #profileSidebar,
+    #settingsSidebar {
+        width: min(100vw, 360px);
+    }
+
     .product-modal {
         padding: 18px;
     }
@@ -438,5 +758,3 @@ body:not(.locked) .overlay {
         padding: 18px;
     }
 }
-
-

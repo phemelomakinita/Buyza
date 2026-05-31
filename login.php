@@ -1,45 +1,44 @@
 <?php
-include("includes/db.php");
-ini_set('session.gc_maxlifetime', 86400);
-session_set_cookie_params(86400, '/', '', false, true);
-session_start();
+require_once __DIR__ . "/includes/auth.php";
+require_once __DIR__ . "/includes/db.php";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+// Store a simple message when login fails.
+$errorMessage = "";
 
-    $email = $_POST['email'];
-    $password = $_POST['password'];
+// Handle the login form submission.
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
+    $safeEmail = $conn->real_escape_string($email);
 
-    $sql = "SELECT * FROM users WHERE email='$email'";
-    $result = $conn->query($sql);
+    $userQuery = "SELECT * FROM users WHERE email = '$safeEmail'";
+    $userResult = $conn->query($userQuery);
 
-    if ($result->num_rows > 0) {
-        $user = $result->fetch_assoc();
+    if ($userResult && $userResult->num_rows > 0) {
+        $matchedUser = $userResult->fetch_assoc();
+        $userStatus = $matchedUser["status"] ?? "active";
 
-        if ($password == $user['password']) {
-
-            $_SESSION['user_id'] = $user['user_id'];
-
+        if ($userStatus !== "active") {
+            $errorMessage = "This account is currently inactive.";
+        } elseif ($password === ($matchedUser["password"] ?? "")) {
+            $_SESSION["user_id"] = $matchedUser["user_id"];
             session_write_close();
 
-            // force fresh session + redirect
             header("Location: index.php");
             exit();
+        } else {
+            $errorMessage = "Incorrect email or password.";
         }
     } else {
-        echo "User not found";
+        $errorMessage = "User not found.";
     }
 }
 ?>
-
-
-
-<?php include("includes/db.php"); ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <title>Login - Buyza</title>
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
@@ -68,16 +67,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </head>
 
 <body>
-
     <div class="overlay"></div>
 
     <div class="login-box">
         <h3 class="text-center">Buyza Login</h3>
 
+        <?php if ($errorMessage !== ""): ?>
+            <div class="alert alert-danger py-2">
+                <?php echo htmlspecialchars($errorMessage); ?>
+            </div>
+        <?php endif; ?>
+
         <form method="POST">
             <input type="email" name="email" class="form-control mb-2" placeholder="Email" required>
             <input type="password" name="password" class="form-control mb-2" placeholder="Password" required>
-
             <button class="btn btn-dark w-100">Login</button>
         </form>
 
@@ -85,7 +88,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <a href="register.php">Create Account</a>
         </p>
     </div>
-
 </body>
 
 </html>
